@@ -51,6 +51,7 @@ block content
         a(href='#bar-chart') Bar-chart
         a(href='#award-badge') Award-badge
         a(href='#anchor-menu') Anchor-menu
+        a(href='#fixed-order') Fixed-order
         a(href='#accent') Accent
         a(href='#pretitle') Pretitle
         a(href='#text-icon') Text-icon
@@ -706,6 +707,25 @@ block content
 
             // Инициализация — в main.js, по экземпляру на каждый .anchor-menu
             new AnchorMenu(el)
+
+
+      //- ══════════════════════════════════════════
+      //- FIXED-ORDER
+      //- ══════════════════════════════════════════
+      section#fixed-order.uk2-section
+        h2 Fixed-order
+        p.uk2-desc Закреплённая кнопка заявки на мобильных (до 992px): полоса во всю ширину внизу экрана. Появляется, когда первый экран #[code .main-slider] ушёл из вида, без него — сразу (здесь видна при узком окне). Тему заявки копирует у кнопки pop-up первого экрана. Пока кнопка видна, у #[code body] класс #[code -has-fixed-order]: низ страницы и видео-виджет #[code .stories-video] сдвигаются на её высоту, плашка cookie остаётся под ней. Логика — класс #[code FixedOrder]. Используется на страницах услуг.
+
+        .uk2-preview
+          include ../../blocks/fixed-order/index
+
+        details.uk2-details
+          summary Код подключения
+          pre.uk2-code.
+            include ../blocks/fixed-order/index
+
+            // Инициализация — в main.js, по экземпляру на каждый .fixed-order
+            new FixedOrder(el)
 
 
       //- ══════════════════════════════════════════

@@ -34,6 +34,7 @@ import OfficeMap from "./classes/OfficeMap.js";
 import AnchorMenu from "./classes/AnchorMenu.js";
 import DonutChart from "./classes/DonutChart.js";
 import BarChart from "./classes/BarChart.js";
+import FixedOrder from "./classes/FixedOrder.js";
 
 window.pixelplus = {
     Quiz,
@@ -448,6 +449,11 @@ document.addEventListener("DOMContentLoaded", function (e) {
 
     document.querySelectorAll('.stories-video').forEach((item) => {
         new StoriesVideo(item, { useCookie: false });
+    });
+
+    // Закреплённая кнопка заявки на мобильных
+    document.querySelectorAll('.fixed-order').forEach((el) => {
+        new FixedOrder(el);
     });
 
     if (typeof window.pixelplus.FieldFile !== 'undefined') {

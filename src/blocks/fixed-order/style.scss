@@ -1,0 +1,43 @@
+// Высота кнопки (с плашкой cookie под ней) и отступ от низа экрана — их выставляет FixedOrder
+:root {
+  --fixed-order-height: 0px;
+  --fixed-order-bottom: 0px;
+}
+
+.fixed-order {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--fixed-order-bottom);
+  z-index: 98;
+  padding: var(--offset--sm) var(--grid-gutter-x, 15px);
+  background-color: var(--color-white);
+  box-shadow: 0 -4px 10px rgba(14, 16, 20, .1);
+  transform: translateY(calc(100% + var(--fixed-order-bottom)));
+  visibility: hidden;
+  transition: transform var(--transition-time), visibility var(--transition-time);
+
+  &.-is-active {
+    transform: none;
+    visibility: visible;
+  }
+
+  &__button {
+    width: 100%;
+  }
+
+  @media (min-width: $screen-lg) {
+    display: none;
+  }
+}
+
+// Пока кнопка видна, низ страницы и видео-виджет сдвигаются на её высоту (вместе с плашкой cookie под ней)
+@media (max-width: $screen-lg - .02) {
+  body.-has-fixed-order {
+    padding-bottom: var(--fixed-order-height);
+  }
+
+  body.-has-fixed-order .stories-video {
+    bottom: calc(var(--fixed-order-height) + 10px);
+  }
+}
