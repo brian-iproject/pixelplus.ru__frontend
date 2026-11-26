@@ -22,6 +22,16 @@
     text-decoration: none;
   }
 
+  // Плитка-кнопка, например таб в [data-filter]: убираем браузерные стили кнопки
+  @at-root
+  button#{$block-name} {
+    border: 0;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+
 
 
   &--tile {
@@ -76,7 +86,8 @@
       border-radius: var(--border-radius--sm) var(--border-radius--sm) 0 0;
     }
 
-    &:hover::before {
+    &:hover::before,
+    &.-is-active::before {
       background-color: var(--color-primary);
     }
   }

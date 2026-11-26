@@ -26,6 +26,9 @@
 
   display: grid;
   gap: var(--grid-gutter);
+  // до брейкпоинта модификатора колонка неявная (auto) и растягивается по контенту с nowrap/overflow-x —
+  // например, по ряду табов — и выдавливает сетку за экран
+  grid-template-columns: minmax(0, 1fr);
 
   &--fit-content {
     width: fit-content;

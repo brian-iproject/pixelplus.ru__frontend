@@ -100,13 +100,15 @@ const appnew = {
             const block = document.querySelector(`[data-filter-block=${filterName}]`);
 
             item.addEventListener('click', (e) => {
-                const targetName = e.target.dataset.filterSource;
-                if (!targetName) return;
+                // closest — чтобы срабатывал клик по вложенным элементам кнопки (иконка, заголовок плитки)
+                const source = e.target.closest('[data-filter-source]');
+                if (!source || !item.contains(source)) return;
+                const targetName = source.dataset.filterSource;
 
                 const elAll = block.querySelectorAll(`[data-filter-target]`);
                 const elShow = block.querySelectorAll(`[data-filter-target*=${targetName}]`)
                 item.querySelector('.-is-active').classList.remove('-is-active');
-                e.target.classList.add('-is-active');
+                source.classList.add('-is-active');
 
                 if (targetName === 'all') {
                     elAll.forEach(function (item, index, array) {
