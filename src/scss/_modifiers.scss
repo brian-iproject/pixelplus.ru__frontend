@@ -38,6 +38,20 @@
 
 .-ws-nowrap { white-space: nowrap }
 
+// Обрезка текста многоточием: <div class="-line-clamp" data-lines="4">.
+// attr() пока не умеет числа в line-clamp, поэтому значения 1–10 генерируются, любое другое — через style="--lines: N"
+.-line-clamp {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--lines, 3);
+	line-clamp: var(--lines, 3);
+
+	@for $i from 1 through 10 {
+		&[data-lines="#{$i}"] { --lines: #{$i}; }
+	}
+}
+
 .-c-text { color: var(--text-color) }
 .-c-muted { color: var(--text-color-muted) }
 .-c-primary { color: var(--color-primary) !important }
