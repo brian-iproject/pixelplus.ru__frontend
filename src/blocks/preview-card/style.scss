@@ -1,0 +1,132 @@
+// Карточка-анонс: картинка сверху, под ней метка, заголовок, описание и приглушённая подпись (дата, автор, источник).
+// Подходит для новостей, статей, кейсов, мероприятий. Обязателен только заголовок, остальные элементы — по необходимости.
+// Высота — на всю ячейку, отступов и ширины у карточки нет: их задаёт место вставки (d-grid или splide).
+// Ссылкой может быть вся карточка (a.preview-card) или только заголовок (a внутри __title).
+// Картинка — 16:9, для исходников 4:3 — модификатор __image--ratio-4-3. Лишнее обрезается по краям.
+// Логотипы и иконки, которые нельзя обрезать, — с модификатором __image--contain; svg вписывается сам.
+// <a class="preview-card" href="#">
+//   <div class="preview-card__image"><img src="images/news.jpg" alt=""></div>
+//   <div class="preview-card__info">
+//     <div class="preview-card__label">Метка</div>
+//     <div class="preview-card__title">Заголовок</div>
+//     <div class="preview-card__description">Краткое описание</div>
+//     <div class="preview-card__note">29 октября 2020</div>
+//   </div>
+// </a>
+.preview-card {
+  $block-name: &; // #{$block-name}__element
+
+  background-color: var(--color-white);
+  border-radius: var(--border-radius--md);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition: var(--transition-time);
+  width: 100%;
+
+  &:hover {
+    box-shadow: var(--shadow);
+    color: var(--text-color); // Перебивает общий a:hover, краснеет только заголовок
+  }
+
+  &__image {
+    align-items: center;
+    aspect-ratio: 16 / 9; // Как у обложек анонсов: 768×432
+    background-color: var(--color-gray--lighter);
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    overflow: hidden;
+
+    & img {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    &--ratio-4-3 {
+      aspect-ratio: 4 / 3;
+    }
+
+    &--contain img {
+      height: auto;
+      max-height: 80%;
+      max-width: 80%;
+      object-fit: contain;
+      width: auto;
+    }
+
+    & svg {
+      max-height: 80%;
+      max-width: 80%;
+    }
+
+    @at-root
+    .wide-block--gray-lighter & {
+      background-color: var(--color-gray--lighten);
+    }
+  }
+
+  &__info {
+    border: 1px solid var(--color-gray--lighten);
+    border-radius: 0 0 var(--border-radius--md) var(--border-radius--md);
+    border-top: none;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.5em;
+
+    // Карточка без картинки
+    &:first-child {
+      border-radius: var(--border-radius--md);
+      border-top: 1px solid var(--color-gray--lighten);
+    }
+
+    // На цветной подложке рамка не нужна
+    [class*=wide-block--] & {
+      border: none;
+    }
+  }
+
+  &__label {
+    background: var(--color-gray--darker);
+    color: var(--color-white);
+    font-size: var(--font-size--medium);
+    margin-bottom: .5em;
+    padding: .2em .5em;
+    width: fit-content;
+  }
+
+  &__title {
+    flex-grow: 1;
+    font-size: var(--font-size--medium);
+  }
+
+  @at-root
+  a#{&} &__title {
+    color: var(--link-color);
+    text-decoration: underline;
+    transition: var(--transition-time);
+  }
+
+  @at-root
+  a#{&}:hover &__title {
+    color: var(--link-color--hover);
+    text-decoration-color: transparent;
+  }
+
+  &__description {
+    flex-grow: 999; // Если элемент есть, перебивает растягивание __title
+    font-size: var(--font-size--medium);
+    margin-top: .5em;
+  }
+
+  &__note {
+    color: var(--color-gray);
+    font-size: var(--font-size--medium);
+    margin-top: 1em;
+  }
+}

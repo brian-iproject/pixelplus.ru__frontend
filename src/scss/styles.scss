@@ -46,7 +46,7 @@
 @import '../blocks/tile-slider/style';
 @import '../blocks/about-numbers/style';
 @import '../blocks/tile-news/style';
-@import '../blocks/news-tile/style'; // актуальная версия предыдущего
+@import '../blocks/news-tile/style'; // устарел, в новой вёрстке — preview-card
 @import '../blocks/logo-tile/style';
 @import '../blocks/team-list/style';
 @import '../blocks/achievements/style';
@@ -146,6 +146,7 @@
 @import '../blocks/metric-card/style';
 @import '../blocks/compare-line/style';
 @import '../blocks/report-card/style';
+@import '../blocks/preview-card/style';
 @import '../blocks/donut-chart/style';
 @import '../blocks/bar-chart/style';
 @import '../blocks/award-badge/style';
