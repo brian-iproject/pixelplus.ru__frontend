@@ -1,10 +1,11 @@
 // Оглавление статьи: заголовок «Содержание» и список ссылок на подзаголовки текста.
 // Ссылки ведут на id подзаголовков; отступ под закреплённую шапку задаёт место вставки (article-layout).
+// Плавный переход — штатный MoveTo: ссылке нужны data-target и data-mt-tolerance="90" (высота шапки, как --article-layout-top).
 // Сам себя не скрывает: в article-layout на узких экранах его прячут утилиты -d-none -d-block-lg.
 // <nav class="toc" aria-labelledby="toc-title">
 //   <div class="toc__title" id="toc-title">Содержание</div>
 //   <ol class="toc__list">
-//     <li><a class="toc__link" href="#part-1">Подзаголовок</a></li>
+//     <li><a class="toc__link" href="#part-1" data-target="#part-1" data-mt-tolerance="90">Подзаголовок</a></li>
 //   </ol>
 // </nav>
 .toc {

@@ -43,5 +43,5 @@ block content
 							ol.toc__list
 								each part, i in ['Полная программа конференции', 'Что получат участники?', 'Как принять участие?']
 									li
-										a.toc__link(href="#part-" + (i + 1))= part
+										a.toc__link(href="#part-" + (i + 1) data-target="#part-" + (i + 1) data-mt-tolerance="90")= part
 						+news-tg('news-tg--row-md')
