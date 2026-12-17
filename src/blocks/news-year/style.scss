@@ -1,0 +1,200 @@
+// Год ленты новостей: огромные цифры года фоном за карточками, под ними сетка d-grid.
+// Цифры уходят за кнопки годов и H1 (z-index: -1), поэтому общему контейнеру нужна изоляция — она задана ниже через :has.
+// --next — начало следующего года под лентой: видны верхушки первых карточек (сетка с inert), по __more год раскрывается
+// на месте (js/classes/NewsFeed.js дописывает остальные карточки в ту же сетку). Если скрипт не сработал — обычный переход.
+// <section class="news-year news-year--next container container--lg" aria-labelledby="news-2025">
+//   <h2 class="news-year__title" id="news-2025" tabindex="-1"><span class="news-year__number">2025</span></h2>
+//   <div class="d-grid d-grid--sm-2 d-grid--lg-3" inert>…первые три карточки…</div>
+//   <a class="news-year__more" href="/studio/news/2025/" aria-label="Показать новости за 2025 год" data-news-next>
+//     <span class="news-year__more-title">Показать новости</span>
+//     <span class="news-year__more-arrow" aria-hidden="true"></span>
+//   </a>
+// </section>
+.page-container:has(.news-year) {
+  isolation: isolate; // Год с z-index: -1 остаётся поверх фона секции
+}
+
+.news-year {
+  $block-name: &; // #{$block-name}__element
+
+  --year-size: clamp(148px, 29vw, 440px); // Высота цифр года
+  --year-title-height: 48px; // Место, где цифры видны под кнопками годов: сами цифры вынесены из потока
+  --year-next-height: 280px; // Сколько видно от начала следующего года
+  --year-more-size: 48px; // Кружок со стрелкой у кнопки «Показать новости»
+
+  position: relative;
+
+  // На стыке лет цифрам нужно своё место: оставляем его перед новым годом (цифры чуть заходят на предыдущий)
+  & + & {
+    padding-top: calc(var(--year-size) * .5 - 50px);
+  }
+
+  &__title {
+    clip-path: inset(-100vh -1em calc(var(--offset--lg) * -1) 0); // Срез по верху карточек: в промежутках сетки цифр не видно
+    display: block;
+    font-size: inherit;
+    margin: 0;
+    min-height: var(--year-title-height);
+    outline: none;
+    position: relative;
+    scroll-margin-top: calc(var(--year-size) * .5); // Цифры выше самого заголовка
+    text-transform: none;
+    z-index: -1;
+  }
+
+  &__number {
+    background: linear-gradient(var(--color-gray--lighten) 15%, var(--color-gray--light) 75%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    bottom: calc(var(--offset--lg) * -1 - var(--year-size) * .2);
+    color: transparent;
+    font-size: var(--year-size);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: .74;
+    padding-right: .04em; // Иначе фон обрезает последнюю цифру
+    pointer-events: none;
+    position: absolute;
+    right: -.02em;
+  }
+
+  .d-grid {
+    position: relative;
+  }
+
+  // На телефоне цифры во всю ширину, поэтому место под них — над карточками
+  @media (max-width: $screen-sm - 1) {
+    --year-size: 42vw;
+
+    & + & {
+      padding-top: var(--offset);
+    }
+
+    &__title {
+      padding-bottom: calc(var(--year-size) * .5 - 12px);
+      scroll-margin-top: 20px;
+    }
+  }
+
+  // Цифры поднимаются из-за карточек, когда год появляется на экране
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      &__number {
+        animation: news-year-rise linear both;
+        animation-range: entry 0% cover 45%;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  // Начало следующего года: верх его первых карточек растворяется в фоне, нажимается весь блок
+  &--next .d-grid {
+    -webkit-mask-image: linear-gradient(#000 35%, transparent);
+    mask-image: linear-gradient(#000 35%, transparent);
+    max-height: var(--year-next-height);
+    overflow: hidden;
+  }
+
+  &__more {
+    align-items: center;
+    background-color: var(--color-white);
+    border-radius: 40px;
+    box-shadow: var(--shadow);
+    color: var(--text-color);
+    display: flex;
+    gap: var(--offset--sm);
+    margin: calc(var(--year-more-size) * -1) auto 0; // Кнопка лежит на растворяющихся карточках
+    padding: 6px 6px 6px 24px;
+    text-decoration: none;
+    width: fit-content;
+
+    &:hover,
+    &:focus {
+      color: var(--text-color);
+    }
+
+    // Нажимается весь блок года, не только кнопка
+    &::after {
+      content: '';
+      inset: 0;
+      position: absolute;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 4px;
+    }
+
+    &.-is-loading {
+      pointer-events: none;
+    }
+  }
+
+  &__more-title {
+    font-size: var(--font-size--huge);
+    font-weight: 500;
+  }
+
+  &__more-arrow {
+    align-items: center;
+    background-color: var(--color-gray--lighten);
+    border-radius: 50%;
+    color: var(--color-primary);
+    display: flex;
+    flex-shrink: 0;
+    height: var(--year-more-size);
+    justify-content: center;
+    transition: var(--transition-time);
+    width: var(--year-more-size);
+
+    // Уголок-стрелка вниз
+    &::before {
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      content: '';
+      height: 10px;
+      margin-top: -5px;
+      transform: rotate(45deg);
+      width: 10px;
+    }
+
+    #{$block-name}__more:hover &,
+    #{$block-name}__more:focus-visible &,
+    #{$block-name}__more.-is-loading & {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
+
+    // Пока год загружается, стрелка становится крутящимся кольцом
+    #{$block-name}__more.-is-loading &::before {
+      animation: news-year-spin .8s linear infinite;
+      border-color: currentColor currentColor currentColor transparent;
+      border-radius: 50%;
+      border-width: 2px;
+      height: 20px;
+      margin: 0;
+      width: 20px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      #{$block-name}__more.-is-loading &::before {
+        animation: none;
+        border: 3px dotted;
+      }
+    }
+  }
+}
+
+@keyframes news-year-rise {
+  from {
+    transform: translateY(50%);
+  }
+}
+
+@keyframes news-year-spin {
+  to {
+    transform: rotate(405deg);
+  }
+}

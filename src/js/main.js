@@ -35,6 +35,8 @@ import AnchorMenu from "./classes/AnchorMenu.js";
 import DonutChart from "./classes/DonutChart.js";
 import BarChart from "./classes/BarChart.js";
 import FixedOrder from "./classes/FixedOrder.js";
+import NewsFeed from "./classes/NewsFeed.js";
+import YearNav from "./classes/YearNav.js";
 
 window.pixelplus = {
     Quiz,
@@ -462,6 +464,11 @@ document.addEventListener("DOMContentLoaded", function (e) {
     document.querySelectorAll('.stories-video').forEach((item) => {
         new StoriesVideo(item, { useCookie: false });
     });
+
+    // Лента новостей по годам: следующий год раскрывается на месте
+    NewsFeed.init();
+    // Переключатель годов: «Архив» закрывается кликом мимо и Esc
+    YearNav.init();
 
     // Закреплённая кнопка заявки на мобильных
     document.querySelectorAll('.fixed-order').forEach((el) => {

@@ -1,0 +1,72 @@
+// Переключатель годов: кнопки последних лет и выпадающий «Архив» со старыми (details; закрывается кликом мимо
+// и Esc — js/classes/YearNav.js). Кнопки — обычные .button button--small: текущий год — button--primary, остальные — button--white.
+// <nav class="container container--lg" aria-label="Новости по годам">
+//   <div class="year-nav flex flex--wrap flex--gap-sm">
+//     <a class="button button--small button--primary" href="/studio/news/" aria-current="page">2026</a>
+//     <a class="button button--small button--white" href="/studio/news/2025/">2025</a>
+//     <details class="year-nav__archive">
+//       <summary class="button button--small button--white">Архив</summary>
+//       <div class="year-nav__list"><a class="button button--small button--white" href="/studio/news/2016/">2016</a></div>
+//     </details>
+//   </div>
+// </nav>
+.year-nav {
+  $block-name: &; // #{$block-name}__element
+
+  position: relative;
+
+  &__archive {
+    @media (min-width: $screen-md) {
+      position: relative; // Список — под кнопкой «Архив»; на телефоне — от левого края ленты, иначе уходит за экран
+    }
+
+    summary {
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      // Уголок-стрелка: вниз, у открытого — вверх
+      &::after {
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        content: '';
+        height: 6px;
+        margin: -4px 0 0 8px;
+        transform: rotate(45deg);
+        width: 6px;
+      }
+    }
+
+    &[open] summary::after {
+      margin-top: 4px;
+      transform: rotate(225deg);
+    }
+  }
+
+  &__list {
+    background-color: var(--color-white);
+    border-radius: var(--border-radius--md);
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: var(--offset--sm);
+    grid-template-columns: repeat(4, auto);
+    left: 0;
+    margin-top: var(--offset--sm);
+    padding: var(--offset--md);
+    position: absolute;
+    top: 100%;
+    z-index: 10;
+
+    @media (max-width: $screen-sm - 1) {
+      grid-template-columns: repeat(3, auto); // Четыре кнопки в ряд на телефоне не помещаются
+    }
+
+    // На 768–991px от левого края кнопки список вылезает за правый край окна — прижат к её правому краю
+    @media (min-width: $screen-md) and (max-width: $screen-lg - 1) {
+      left: auto;
+      right: 0;
+    }
+  }
+}

@@ -1,0 +1,42 @@
+// Оглавление статьи: заголовок «Содержание» и список ссылок на подзаголовки текста.
+// Ссылки ведут на id подзаголовков; отступ под закреплённую шапку задаёт место вставки (article-layout).
+// Сам себя не скрывает: в article-layout на узких экранах его прячут утилиты -d-none -d-block-lg.
+// <nav class="toc" aria-labelledby="toc-title">
+//   <div class="toc__title" id="toc-title">Содержание</div>
+//   <ol class="toc__list">
+//     <li><a class="toc__link" href="#part-1">Подзаголовок</a></li>
+//   </ol>
+// </nav>
+.toc {
+  border-left: 2px solid var(--color-gray--lighten);
+  padding-left: var(--offset--md);
+
+  &__title {
+    color: var(--color-gray--dark);
+    font-size: var(--font-size--small);
+    font-weight: 500;
+    letter-spacing: .05em;
+    margin-bottom: var(--offset--sm);
+    text-transform: uppercase;
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--offset--sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__link {
+    color: var(--text-color);
+    display: block;
+    font-size: var(--font-size--medium);
+    line-height: var(--line-height--md);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}

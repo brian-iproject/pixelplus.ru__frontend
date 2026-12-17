@@ -90,6 +90,19 @@
         }
       }
 
+      // Карточка высотой в два ряда
+      &--#{$screen-name}-row-2 {
+        @if ($screen-name == 'xs') {
+          @media (max-width: $screen) {
+            grid-row: span 2;
+          }
+        } @else {
+          @media (min-width: $screen) {
+            grid-row: span 2;
+          }
+        }
+      }
+
       &--#{$screen-name}-aself-center {
         @if ($screen-name == 'xs') {
           @media (max-width: $screen) {

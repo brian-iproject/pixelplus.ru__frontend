@@ -110,6 +110,7 @@ h2, .h2 {
 	line-height: 1.2;
 	margin: 0 0 .75em 0;
 	padding: 0;
+	text-transform: none; // h1.h2 — заголовок страницы с видом h2: без капса, как у h2
 
 	&:not(:first-child) {
 		margin-top: 1em;

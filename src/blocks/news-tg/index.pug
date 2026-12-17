@@ -1,0 +1,32 @@
+//- Врезка «Телеграм-канал». В бэке — local/templates/pixelplus.ru_2021/includes-area/news-tg.php
+//- mods — модификаторы раскладки: news-tg--row-md, news-tg--row-lg, news-tg--large-lg
+mixin news-tg(mods)
+	aside.news-tg(class=mods aria-label="Телеграм-канал агентства")
+		a.news-tg__link(href="https://t.me/pixelplusru" target="_blank" rel="noopener")
+			span.news-tg__scene(aria-hidden="true")
+				svg.news-tg__trail(viewBox="0 0 320 200" fill="none")
+					path(d="M-10 186C70 196 150 176 176 138S168 78 142 92s-4 58 50 42 78-46 96-72")
+				svg.news-tg__plane(viewBox="0 0 20 20")
+					use(href="#icon-telegram")
+				span.news-tg__messages
+					span.news-tg__message
+						svg(viewBox="0 0 24 24")
+							path(d="M4 20V13M10 20V8M16 20v-9M22 20V4")
+						| Новые кейсы
+					span.news-tg__message
+						svg(viewBox="0 0 24 24")
+							path(d="M5 19 19 5")
+							circle(cx="7" cy="7" r="3")
+							circle(cx="17" cy="17" r="3")
+						| Акции и события
+					span.news-tg__message
+						svg(viewBox="0 0 24 24")
+							path(d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2Z")
+						| Лайфхаки
+			span.news-tg__info
+				span.news-tg__title Узнавайте новости первыми
+				span.news-tg__text Кейсы, акции и лайфхаки агентства&nbsp;— в&nbsp;нашем #[span.-ws-nowrap телеграм-канале]
+				span.news-tg__button.button.button--primary
+					svg.icon.icon--sm(aria-hidden="true")
+						use(href="#icon-telegram")
+					| Подписаться

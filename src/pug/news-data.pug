@@ -1,0 +1,19 @@
+//- Данные для демо-страниц ленты новостей (news.pug, ajax/news-2025.pug)
+-
+	const newsImages = ['assets/preview-monitoring.webp', 'assets/preview-podcast.webp', 'assets/preview-catalog.webp']
+	const newsTitles = [
+		'Мониторинг сайта: узнать о сбое раньше клиентов',
+		'Подкаст о продвижении: говорим с экспертами',
+		'Как перенести каталог товаров в новый магазин',
+		'Взяли награды отраслевого конкурса',
+		'Конференция по GEO: опубликована программа',
+		'Продолжаем работать в штатном режиме',
+	]
+	const newsTones = ['', 'dark', '', 'primary']
+	const makeNews = (count, year) => Array.from({length: count}, (_, i) => ({
+		image: i % 5 === 4 ? '' : newsImages[i % 3],
+		tone: newsTones[Math.floor(i / 5) % 4],
+		title: newsTitles[i % newsTitles.length],
+		description: 'Кратко о главном: что случилось и что это значит для клиентов агентства.',
+		date: String(28 - i % 28).padStart(2, '0') + '.' + String(12 - Math.floor(i / 4) % 12).padStart(2, '0') + '.' + year,
+	}))

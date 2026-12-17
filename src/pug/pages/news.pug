@@ -1,10 +1,40 @@
 extends ../layout.pug
 
+include ../../blocks/news-year/index
+
 block meta
-	title Изображения
+	title Новости интернет-агентства
 	meta(name='description', content='')
 
-block content
-	.wide-block
-		.page-container
+block breadcrumb
+	.page__breadcrumb.page-container
+		- let bc = [{link: '/', title: 'Главная'}, {link: '#', title: 'О компании'}, {title: 'Новости'}]
+		.breadcrumb
+			ul.breadcrumb__list
+				each item in bc
+					li.breadcrumb__item
+						if (item.link)
+							a.breadcrumb__link(href=item.link)= item.title
+						else
+							span.breadcrumb__link= item.title
 
+block content
+	include ../news-data
+	//- Лента по годам: в первом году крупная первая новость и врезка «Телеграм-канал» после 9-й новости,
+	//- под лентой — начало следующего года, по кнопке он раскрывается на месте (js/classes/NewsFeed.js, ajax/news-2025.html)
+	.wide-block.wide-block--gray-lighter
+		.page-container
+			h1 Новости интернет-агентства
+			nav.container.container--lg(aria-label="Новости по годам")
+				.year-nav.flex.flex--wrap.flex--gap-sm
+					a.button.button--small.button--primary(href="news.html" aria-current="page") 2026
+					each year in [2025, 2024, 2023, 2022]
+						a.button.button--small.button--white(href="#")= year
+					details.year-nav__archive
+						summary.button.button--small.button--white Архив
+						.year-nav__list
+							each year in [2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+								a.button.button--small.button--white(href="#")= year
+			div(data-news-feed)
+				+news-year(2026, makeNews(15, 2026), {lead: true, tgAfter: 9, tgClass: 'd-grid__item--sm-2 d-grid__item--lg-3', tgMods: 'news-tg--row-md news-tg--large-lg'})
+				+news-year(2025, makeNews(3, 2025), {more: 'ajax/news-2025.html'})

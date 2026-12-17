@@ -1,0 +1,5 @@
+//- Страница года для NewsFeed.js: скрипт берёт отсюда карточки года и следующее «начало года», если оно есть
+include ../../news-data
+include ../../../blocks/news-year/index
+div(data-news-feed)
+	+news-year(2025, makeNews(11, 2025), {lead: true})

@@ -4,6 +4,8 @@
 // Ссылкой может быть вся карточка (a.preview-card) или только заголовок (a внутри __title).
 // Картинка — 16:9, для исходников 4:3 — модификатор __image--ratio-4-3. Лишнее обрезается по краям.
 // Логотипы и иконки, которые нельзя обрезать, — с модификатором __image--contain; svg вписывается сам.
+// Главная карточка подборки — --lead: крупный заголовок, в сетке занимает 2×2 ячейки (d-grid__item--sm-2 d-grid__item--lg-row-2).
+// Карточка без картинки — --text: заголовок крупнее, __image не ставится; --dark и --primary — тёмный и красный фон для ритма.
 // <a class="preview-card" href="#">
 //   <div class="preview-card__image"><img src="images/news.jpg" alt=""></div>
 //   <div class="preview-card__info">
@@ -128,5 +130,65 @@
     color: var(--color-gray);
     font-size: var(--font-size--medium);
     margin-top: 1em;
+  }
+
+  // Заголовок крупный, поэтому не красный и без подчёркивания: краснеет при наведении
+  &--lead,
+  &--text {
+    --link-color: var(--text-color);
+    --link-color--hover: var(--color-primary);
+  }
+
+  @at-root
+  a#{&}--lead &__title,
+  a#{&}--text &__title {
+    text-decoration: none;
+  }
+
+  &--lead &__title,
+  &--text &__title {
+    font-size: var(--font-size--huge);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  @media (min-width: $screen-lg) {
+    &--lead &__info {
+      padding: 2.5em;
+    }
+
+    &--lead &__title {
+      font-size: 2em;
+    }
+
+    &--lead &__description {
+      font-size: var(--font-size--large);
+      margin-top: 1em;
+    }
+  }
+
+  &--dark,
+  &--primary {
+    --text-color: var(--color-white);
+    --link-color: var(--color-white);
+    --link-color--hover: var(--color-white);
+  }
+
+  &--dark {
+    background-color: var(--color-gray--darken);
+  }
+
+  &--primary {
+    background-color: var(--color-primary);
+  }
+
+  &--primary &__note {
+    color: inherit;
+    opacity: .9; // Белый .9 на #cc0000 — контраст 4.9:1 (.7 давал 3.3:1)
+  }
+
+  &--dark &__info,
+  &--primary &__info {
+    border: none;
   }
 }

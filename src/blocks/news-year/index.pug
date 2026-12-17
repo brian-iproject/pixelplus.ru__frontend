@@ -1,0 +1,29 @@
+//- Год ленты новостей. Параметры: year — год, items — карточки, lead — первая крупно,
+//- tgAfter — после какой карточки врезка (её ячейка без d-grid__item), tgClass — её ширина, tgMods — раскладка врезки,
+//- more — ссылка на страницу года: тогда это начало следующего года (news-year--next, сетка inert, кнопка).
+include ../news-tg/index
+
+mixin news-year(year, items, opts = {})
+	section.news-year.container.container--lg(class=opts.more ? 'news-year--next' : '' aria-labelledby="news-" + year)
+		h2.news-year__title(id="news-" + year tabindex="-1")
+			span.news-year__number= year
+		.d-grid.d-grid--sm-2.d-grid--lg-3(inert=!!opts.more)
+			each item, i in items
+				if (opts.tgAfter === i)
+					div(class=opts.tgClass)
+						+news-tg(opts.tgMods)
+				- const isLead = opts.lead && i === 0
+				.d-grid__item(class=isLead ? 'd-grid__item--sm-2 d-grid__item--lg-row-2' : '')
+					a.preview-card(href="#" class=isLead ? 'preview-card--lead' : (item.image ? '' : 'preview-card--text' + (item.tone ? ' preview-card--' + item.tone : '')))
+						if (item.image)
+							.preview-card__image
+								img(src=item.image alt="" loading=isLead ? false : 'lazy')
+						.preview-card__info
+							.preview-card__title= item.title
+							if (item.description)
+								.preview-card__description= item.description
+							.preview-card__note — #{item.date}
+		if (opts.more)
+			a.news-year__more(href=opts.more aria-label="Показать новости за " + year + " год" data-news-next)
+				span.news-year__more-title Показать новости
+				span.news-year__more-arrow(aria-hidden="true")

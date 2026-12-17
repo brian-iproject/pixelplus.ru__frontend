@@ -5,9 +5,12 @@
 	color: var(--breadcrumb-color, var(--text-color));
 	font-size: var(--font-size--medium);
 
+	// Всегда в одну строку: крошки лежат поверх отступа секции, вторая строка наезжала бы на H1.
+	// Место отдаёт прежде всего название страницы (многоточие, полное — в title),
+	// дойдя до min-width, сжимаются и промежуточные крошки.
 	&__list {
 		display: flex;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -16,7 +19,15 @@
 	&__item {
 		align-items: center;
 		display: flex;
+		flex: 0 1 auto;
 		margin-right: .6875em;
+		min-width: 3em;
+
+		&:last-child {
+			flex-shrink: 1000;
+			margin-right: 0;
+			min-width: 6em;
+		}
 	}
 
 	&__item + &__item:before {
@@ -30,10 +41,15 @@
 		margin-right: .6875em;
 		width: 6px;
 		filter: var(--arrow-filter, none);
+		flex-shrink: 0;
 	}
 
 	&__link {
 		color: var(--breadcrumb-color, var(--text-color));
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 		text-decoration-color: transparent;
 
 		&:hover {

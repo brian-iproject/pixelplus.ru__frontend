@@ -1,0 +1,47 @@
+extends ../layout.pug
+include ../../blocks/news-tg/index
+
+block meta
+	title Новость
+	meta(name='description', content='')
+
+block breadcrumb
+	.page__breadcrumb.page-container
+		- let bc = [{link: '/', title: 'Главная'}, {link: '#', title: 'О компании'}, {link: 'news.html', title: 'Новости'}, {title: 'Конференция «GEO-стратегия 2026»: опубликована полная программа выступлений и круглого стола'}]
+		.breadcrumb
+			ul.breadcrumb__list
+				each item in bc
+					li.breadcrumb__item
+						if (item.link)
+							a.breadcrumb__link(href=item.link)= item.title
+						else
+							span.breadcrumb__link= item.title
+
+block content
+	//- Новость: заголовок h1.h2 над обложкой в левой колонке, справа закреплённая колонка —
+	//- оглавление (если подзаголовков не меньше трёх, только с 992px) и врезка «Телеграм-канал»
+	.wide-block
+		.page-container
+			article.article-layout.d-grid.d-grid--lg-12
+				.d-grid__item.d-grid__item--lg-8
+					h1.h2 Конференция «GEO-стратегия 2026»: опубликована полная программа
+					p.-fs-medium.-c-gray--dark
+						time(datetime="2026-11-23") 23.11.2026
+					figure.illustration-full.illustration-full--noborder.-no-margin
+						.illustration-full__image
+							img(src="assets/preview-podcast.webp" alt="")
+					.container.container--lg
+						p 3 декабря состоится бесплатная онлайн-конференция, посвящённая GEO-продвижению: 10 экспертных докладов, реальные кейсы и круглый стол.
+						each part, i in ['Полная программа конференции', 'Что получат участники?', 'Как принять участие?']
+							h2(id="part-" + (i + 1))= part
+							each n in [1, 2, 3, 4]
+								p Нейросети становятся новым каналом взаимодействия брендов с клиентами. Как перейти от отдельных экспериментов к системному продвижению, какие инструменты действительно работают и как оценить влияние присутствия в нейросетях на бизнес-результаты.
+				aside.d-grid__item.d-grid__item--lg-4
+					.article-layout__sticky
+						nav.toc.-d-none.-d-block-lg(aria-labelledby="toc-title")
+							.toc__title#toc-title Содержание
+							ol.toc__list
+								each part, i in ['Полная программа конференции', 'Что получат участники?', 'Как принять участие?']
+									li
+										a.toc__link(href="#part-" + (i + 1))= part
+						+news-tg('news-tg--row-md')

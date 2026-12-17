@@ -1,0 +1,30 @@
+// Раскладка статьи: текст слева (2/3), справа закреплённая колонка (1/3) — оглавление, врезки.
+// Колонки — d-grid, блок добавляет только поведение: с 992px правая колонка едет вместе с текстом,
+// пока не кончится статья; ниже 992px она встаёт под текст. Подзаголовкам с id — отступ под закреплённую шапку.
+// Заголовок статьи — h1.h2 в левой колонке над обложкой.
+// <article class="article-layout d-grid d-grid--lg-12">
+//   <div class="d-grid__item d-grid__item--lg-8"><h1 class="h2">…</h1>…текст…</div>
+//   <aside class="d-grid__item d-grid__item--lg-4">
+//     <div class="article-layout__sticky">
+//       <nav class="toc -d-none -d-block-lg">…</nav>
+//       …врезка…
+//     </div>
+//   </aside>
+// </article>
+.article-layout {
+  --article-layout-top: 90px; // Высота закреплённой шапки сайта: под ней останавливаются колонка и подзаголовки
+
+  :is(h2, h3)[id] {
+    scroll-margin-top: var(--article-layout-top);
+  }
+
+  &__sticky {
+    display: grid;
+    gap: var(--offset--lg);
+
+    @media (min-width: $screen-lg) {
+      position: sticky;
+      top: var(--article-layout-top);
+    }
+  }
+}
