@@ -52,6 +52,8 @@
     font-weight: 700;
     letter-spacing: -.04em;
     line-height: .74;
+    -webkit-mask-image: linear-gradient(#000 35%, transparent 72%);
+    mask-image: linear-gradient(#000 35%, transparent 72%); // Низ цифр растворяется к верху карточек: в промежутках сетки не виден ровный срез
     padding-right: .04em; // Иначе фон обрезает последнюю цифру
     pointer-events: none;
     position: absolute;
