@@ -1,0 +1,17 @@
+extends ../layout.pug
+
+include ../../blocks/error-page/index
+
+block meta
+	title Ошибка 404 — страница не найдена
+	meta(name='robots', content='noindex')
+
+//- Без промо-слайдера и хлебных крошек: страница ошибки — тупик, а не раздел
+block slider
+block breadcrumb
+
+block content
+	include ../errors-data
+	.wide-block.wide-block--gray-lighter
+		.page-container
+			+error-page(404, errors[404])

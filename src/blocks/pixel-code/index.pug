@@ -1,0 +1,51 @@
+//- Число пиксельными цифрами (шрифт 5×7) в SVG: код на странице ошибки.
+//- code — число или строка из цифр, effect — модификатор анимации: lost, glitch, build, blink (без него — статика).
+//- Пиксели сгруппированы по рядам (g — для glitch); --col, --row, --i — для задержек анимации.
+//- lost: нижние пиксели нескольких колонок выпадают на «пол» (ряд floor), на их месте — пунктирные дырки.
+mixin pixel-code(code, effect)
+	-
+		const pixelFont = {
+			'0': ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+			'1': ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'],
+			'2': ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
+			'3': ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'],
+			'4': ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
+			'5': ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+			'6': ['..##.', '.#...', '#....', '####.', '#...#', '#...#', '.###.'],
+			'7': ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
+			'8': ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
+			'9': ['.###.', '#...#', '#...#', '.####', '....#', '...#.', '.##..'],
+		}
+	-
+		const chars = String(code).split('').filter(ch => pixelFont[ch])
+		const step = 7 // 5 колонок цифры + 2 пробела
+		const width = chars.length * step - 2
+		const floor = 10 // Ряд «пола», куда падают пиксели у lost
+		const rows = Array.from({length: 7}, () => [])
+		const bottom = {} // Нижний пиксель каждой колонки
+		chars.forEach((ch, n) => pixelFont[ch].forEach((line, row) => line.split('').forEach((dot, c) => {
+			if (dot !== '#') return
+			const pixel = {col: n * step + c, row}
+			rows[row].push(pixel)
+			bottom[pixel.col] = pixel
+		})))
+		// lost: из каждой цифры выпадает нижний пиксель одной-двух колонок (по кругу из picks),
+		// падает с разбросом по горизонтали (drift) и поворотом (rot) — чтобы лежали вразнобой, а не пунктиром
+		const picks = [[1], [4, 2], [3], [0], [2]]
+		const drifts = [-.4, .6, -.9, .3, .8]
+		const rots = [-11, 14, -24, 8, 19]
+		let lostCount = 0
+		if (effect === 'lost') chars.forEach((ch, n) => picks[n % picks.length].forEach(c => {
+			const pixel = bottom[n * step + c]
+			if (pixel) pixel.lost = lostCount++
+		}))
+		let i = 0
+	svg.pixel-code(class=effect ? 'pixel-code--' + effect : '' viewBox=`0 0 ${width} ${effect === 'lost' ? floor + 1 : 7}` aria-hidden="true" focusable="false")
+		each pixels, row in rows
+			g.pixel-code__row(style=`--row: ${row}; --shift: ${row % 2 ? 1 : -1}`)
+				each pixel in pixels
+					if (pixel.lost !== undefined)
+						rect.pixel-code__hole(x=pixel.col + .12 y=row + .12 width=".76" height=".76" rx=".14")
+						rect.pixel-code__pixel.pixel-code__pixel--lost(x=pixel.col + .07 y=row + .07 width=".86" height=".86" rx=".14" style=`--col: ${pixel.col}; --i: ${i++}; --lost: ${pixel.lost}; --fall: ${floor - row}; --drift: ${drifts[pixel.lost % drifts.length]}; --rot: ${rots[pixel.lost % rots.length]}deg`)
+					else
+						rect.pixel-code__pixel(x=pixel.col + .07 y=row + .07 width=".86" height=".86" rx=".14" style=`--col: ${pixel.col}; --i: ${i++}`)

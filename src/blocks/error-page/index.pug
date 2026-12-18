@@ -1,0 +1,40 @@
+//- Страница ошибки: код пиксельными цифрами, «Ошибка N», заголовок, текст, кнопки,
+//- ниже под чертой — поиск по сайту и популярные разделы (если заданы).
+//- code — код ошибки, data — запись из errors-data.pug. В бэке — шаблоны ошибок Битрикс (404.php и т. п.).
+include ../pixel-code/index
+
+mixin error-page(code, data)
+	section.error-page(class='error-page--' + code aria-labelledby='error-page-title')
+		.error-page__visual
+			+pixel-code(code, data.effect)
+		.error-page__content
+			p.error-page__code Ошибка #{code}
+			h1.error-page__title#error-page-title= data.title
+			.error-page__text
+				each paragraph in data.text
+					p= paragraph
+			if (data.actions)
+				.error-page__actions
+					each action in data.actions
+						a.button(href=action.href class=action.primary ? 'button--primary' : 'button--contour-primary')= action.text
+			if (data.search || data.links)
+				.error-page__help
+					if (data.search)
+						//- Яндекс-поиск по сайту — те же поля, что у header-search
+						.search-line.error-page__search
+							form.search-line__form(action="/search/" method="get" role="search")
+								input(type="hidden" name="searchid" value="2411902")
+								input(type="hidden" name="web" value="0")
+								.search-line__field.search-line__field--input
+									label.field-text
+										span.field-text__input-wrap
+											input.field-text__input(type="search" name="text" placeholder="Что вы искали?" aria-label="Поиск по сайту" required)
+								.search-line__field.search-line__field--button
+									button.button.button--primary.search-line__button(type="submit") Найти
+					if (data.links)
+						nav.error-page__links(aria-labelledby="error-page-links")
+							p.error-page__links-title#error-page-links Популярные разделы
+							ul.error-page__links-list
+								each link in data.links
+									li
+										a.tag(href=link.href)= link.text

@@ -1,0 +1,69 @@
+//- Тексты страниц ошибок по коду. title — заголовок h1, text — абзацы, actions — кнопки (primary — красная),
+//- effect — анимация пиксельных цифр (pixel-code--lost | glitch | build | blink),
+//- search — поиск по сайту, links — популярные разделы. Новая ошибка — новая запись здесь и страница из пяти строк (см. 404.pug).
+//- href: '' — ссылка на текущий адрес, то есть «Обновить страницу» без JS.
+-
+	const errorLinks = [
+		{href: '/razrabotka-sajtov/', text: 'Создание сайтов'},
+		{href: '/prodvizhenie-sajtov/', text: 'Продвижение сайтов'},
+		{href: '/razrabotka-sajtov/podderzhka_sajtov/', text: 'Поддержка сайтов'},
+		{href: '/samostoyatelno/', text: 'Продвижение самостоятельно'},
+		{href: '/contact/zakaz/', text: 'Онлайн-заявка'},
+		{href: '/contact/', text: 'Контакты'},
+	]
+	const toHome = {href: '/', text: 'На главную', primary: true}
+	const toContacts = {href: '/contact/', text: 'Связаться с нами'}
+	const reload = {href: '', text: 'Обновить страницу', primary: true}
+
+	const errors = {
+		403: {
+			title: 'Доступ закрыт',
+			text: [
+				'У вас нет прав на просмотр этой страницы.',
+				'Если вы уверены, что доступ должен быть, — напишите нам, разберёмся.',
+			],
+			effect: 'blink',
+			actions: [toHome, toContacts],
+			links: errorLinks,
+		},
+		404: {
+			title: 'Страница не найдена',
+			text: [
+				'Кажется, пиксели этой страницы рассыпались: в адресе опечатка или страница переехала.',
+				'Начните с главной, найдите нужное через поиск или загляните в популярные разделы.',
+			],
+			effect: 'lost',
+			actions: [toHome, toContacts],
+			search: true,
+			links: errorLinks,
+		},
+		410: {
+			title: 'Страница удалена',
+			text: [
+				'Этой страницы больше нет и не будет.',
+				'Найдите нужное через поиск или загляните в популярные разделы.',
+			],
+			effect: 'lost',
+			actions: [toHome, toContacts],
+			search: true,
+			links: errorLinks,
+		},
+		500: {
+			title: 'Что-то сломалось',
+			text: [
+				'На сервере произошла ошибка, страница не смогла загрузиться.',
+				'Обновите страницу через пару минут. Если ошибка не пропадёт — напишите нам.',
+			],
+			effect: 'glitch',
+			actions: [reload, {href: '/', text: 'На главную'}],
+		},
+		503: {
+			title: 'Сайт на обслуживании',
+			text: [
+				'Проводим технические работы и скоро вернёмся.',
+				'Обычно это занимает не больше 15 минут — обновите страницу чуть позже.',
+			],
+			effect: 'build',
+			actions: [reload],
+		},
+	}

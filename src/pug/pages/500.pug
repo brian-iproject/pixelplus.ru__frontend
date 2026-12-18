@@ -1,0 +1,17 @@
+extends ../layout.pug
+
+include ../../blocks/error-page/index
+
+block meta
+	title Ошибка 500 — ошибка сервера
+	meta(name='robots', content='noindex')
+
+//- Без промо-слайдера и хлебных крошек: страница ошибки — тупик, а не раздел
+block slider
+block breadcrumb
+
+block content
+	include ../errors-data
+	.wide-block.wide-block--gray-lighter
+		.page-container
+			+error-page(500, errors[500])

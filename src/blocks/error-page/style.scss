@@ -1,0 +1,130 @@
+// Страница ошибки (404, 403, 5xx…). Разметка — миксин error-page (index.pug), тексты — pug/errors-data.pug.
+// До 992px код пиксельными цифрами сверху, узкий; с 992px — справа, на всю колонку, текст слева.
+// Модификатор с кодом (error-page--404) — для точечных правок под конкретную ошибку.
+.error-page {
+  $block-name: &; // #{$block-name}__element
+
+  align-items: center;
+  display: grid;
+  gap: var(--offset--xl);
+  grid-template-columns: minmax(0, 1fr); // Иначе поиск с nowrap распирает колонку на мобильных
+
+  &__visual {
+    max-width: 260px;
+    width: 70%;
+  }
+
+  &__code {
+    align-items: center;
+    color: var(--color-primary);
+    display: flex;
+    font-size: var(--font-size--medium);
+    font-weight: 500;
+    gap: .6em;
+    letter-spacing: .08em;
+    line-height: var(--line-height--sm);
+    margin: 0 0 var(--offset--sm);
+    text-transform: uppercase;
+
+    // Пиксель-маркер, как у цифр справа
+    &::before {
+      background-color: currentColor;
+      border-radius: 1px;
+      content: '';
+      flex-shrink: 0;
+      height: .6em;
+      width: .6em;
+    }
+  }
+
+  &__title {
+    margin-bottom: var(--offset--md);
+
+    // Перед ним «Ошибка N»: h1:not(:first-child) из шаблона дал бы лишний отступ
+    &:not(:first-child) {
+      margin-top: 0;
+    }
+  }
+
+  &__text {
+    color: var(--color-gray--dark);
+    font-size: var(--font-size--large);
+    line-height: var(--line-height--md);
+    max-width: 34em;
+
+    & p {
+      margin: 0;
+
+      &:not(:last-child) {
+        margin-bottom: .5em;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--offset--sm);
+    margin-top: var(--offset--lg);
+  }
+
+  &__help {
+    border-top: 1px solid var(--color-gray--lighten);
+    display: grid;
+    gap: var(--offset--lg);
+    margin-top: var(--offset--xl);
+    padding-top: var(--offset--xl);
+  }
+
+  &__search {
+    max-width: 560px;
+
+    & .field-text__input {
+      background-color: var(--color-white);
+    }
+  }
+
+  &__links-title {
+    color: var(--color-gray--dark);
+    font-size: var(--font-size--medium);
+    margin: 0 0 var(--offset--sm);
+  }
+
+  &__links-list {
+    @include list-reset;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--offset--xs);
+
+    & .tag {
+      background-color: var(--color-white);
+      border-color: var(--color-gray--lighten);
+      color: var(--text-color);
+      font-size: var(--font-size--medium);
+
+      &:hover,
+      &:focus-visible {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  @media (min-width: $screen-md) {
+    &__visual {
+      max-width: 340px;
+    }
+  }
+
+  @media (min-width: $screen-lg) {
+    gap: var(--offset--xxl);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+
+    &__visual {
+      max-width: none;
+      order: 1;
+      width: 100%;
+    }
+  }
+}
